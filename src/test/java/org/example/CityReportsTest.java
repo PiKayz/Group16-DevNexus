@@ -23,6 +23,7 @@ import static org.mockito.Mockito.*;
 @SuppressWarnings("PMD.TooManyMethods")
 class CityReportsTest
 {
+    private static final int TOP_N_CITIES_IN_WORLD_REPORT = 12;
     private Connection connection;
     private PreparedStatement statement;
     private ResultSet rows;
@@ -163,7 +164,7 @@ class CityReportsTest
 
     private void verifyTopCityBindings(int number) throws SQLException
     {
-        if (number == 12)
+        if (number == TOP_N_CITIES_IN_WORLD_REPORT)
         {
             verify(statement).setInt(1, 5);
         }
