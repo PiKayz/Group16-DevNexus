@@ -181,7 +181,7 @@ public class PopulationTotals
             {
                 System.out.println("No data found for city: " + cityName);
             }
-        }
+
         catch (SQLException e)
         {
             System.out.println("Error fetching city population: " + e.getMessage());
