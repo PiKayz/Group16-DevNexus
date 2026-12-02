@@ -1,5 +1,29 @@
 # Code Quality and Static Analysis Using PMD
 
+## Han Htal Sein (Scrum Master) — Documentation Improvements
+
+PMD documentation analysis shows a reduction from 107 to 4 reported violations, representing 103 fewer violations (96.26%). Both screenshots show 16 scanned files using one rule set.
+
+### Before and after
+
+| PMD documentation rule | Before | After | Reduction |
+| --- | ---: | ---: | ---: |
+| CommentRequired | 99 | 4 | 95 |
+| CommentSize | 8 | 0 | 8 |
+| **Total** | **107** | **4** | **103** |
+
+### Remaining violations
+
+- `PopulationTotalsTest.ReportCall`
+- `PopulationTotalsTest.ReportCall.run()`
+- `WorldDatabaseIT.SqlAction`
+- `WorldDatabaseIT.SqlAction.run()`
+
+### Result
+
+This contribution improves reported documentation compliance and supports readability, maintainability and team collaboration. All eight CommentSize warnings and 95 of the 99 CommentRequired warnings are no longer reported. The exact code changes and functional test results have not been independently verified.
+
+
 ## Khine Zaw Hein — NullAssignment
 
 PMD static analysis identified a medium-priority `NullAssignment` violation in the `disconnect()` method of `Main.java` (originally line 256, column 23). The rule flags explicit assignments of `null` outside variable declarations as a potential code smell.
