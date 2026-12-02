@@ -13,9 +13,11 @@
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <argLine></argLine>
     </properties>
 
     <dependencies>
+
         <!-- MySQL database driver -->
         <dependency>
             <groupId>com.mysql</groupId>
@@ -31,18 +33,20 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Mockito for mocking JDBC interfaces in tests -->
+        <!-- Mockito for mocking JDBC interfaces -->
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
             <version>5.20.0</version>
             <scope>test</scope>
         </dependency>
+
     </dependencies>
 
     <build>
         <plugins>
-            <!-- Generate JaCoCo coverage for unit and integration test runs -->
+
+            <!-- JaCoCo code coverage -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
@@ -53,6 +57,7 @@
                             <goal>prepare-agent</goal>
                         </goals>
                     </execution>
+
                     <execution>
                         <id>coverage-report</id>
                         <phase>test</phase>
@@ -63,16 +68,34 @@
                 </executions>
             </plugin>
 
-            <!-- PMD code quality checks (newer PMD engine for Java 25 support) -->
+            <!-- Resolve Mockito Java agent path -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.8.1</version>
+                <executions>
+                    <execution>
+                        <id>resolve-agent-properties</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- PMD code quality checks -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
                 <version>3.28.0</version>
+
                 <configuration>
                     <printFailingErrors>true</printFailingErrors>
                     <failOnViolation>true</failOnViolation>
                     <includeTests>true</includeTests>
                 </configuration>
+
                 <executions>
                     <execution>
                         <id>pmd-check</id>
@@ -82,12 +105,14 @@
                         </goals>
                     </execution>
                 </executions>
+
                 <dependencies>
                     <dependency>
                         <groupId>net.sourceforge.pmd</groupId>
                         <artifactId>pmd-core</artifactId>
                         <version>7.17.0</version>
                     </dependency>
+
                     <dependency>
                         <groupId>net.sourceforge.pmd</groupId>
                         <artifactId>pmd-java</artifactId>
@@ -96,18 +121,23 @@
                 </dependencies>
             </plugin>
 
-            <!-- Run unit tests -->
+            <!-- Unit testing with Mockito and JaCoCo agents -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
+
+                <configuration>
+                    <argLine>@{argLine} -javaagent:"${org.mockito:mockito-core:jar}"</argLine>
+                </configuration>
             </plugin>
 
-            <!-- Disable the default JAR -->
+            <!-- Disable default JAR -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>3.4.2</version>
+
                 <executions>
                     <execution>
                         <id>default-jar</id>
@@ -116,23 +146,28 @@
                 </executions>
             </plugin>
 
-            <!-- Build semApp.jar with runtime dependencies -->
+            <!-- Build executable semApp.jar -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
                 <version>3.3.0</version>
+
                 <configuration>
                     <finalName>semApp</finalName>
+
                     <archive>
                         <manifest>
                             <mainClass>org.example.Main</mainClass>
                         </manifest>
                     </archive>
+
                     <descriptorRefs>
                         <descriptorRef>jar-with-dependencies</descriptorRef>
                     </descriptorRefs>
+
                     <appendAssemblyId>false</appendAssemblyId>
                 </configuration>
+
                 <executions>
                     <execution>
                         <id>make-assembly</id>
@@ -143,8 +178,8 @@
                     </execution>
                 </executions>
             </plugin>
+
         </plugins>
     </build>
 
 </project>
-
