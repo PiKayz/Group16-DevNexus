@@ -11,6 +11,12 @@ Release [![Releases](https://img.shields.io/github/release/PiKayz/Group16-DevNex
 
 A Java population reporting application for the SET09803 DevOps coursework, using the MySQL World database, Maven, Docker Compose and GitHub Actions.
 
+**Project documentation:** [Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Code Quality (PMD)](code-quality-pmd.md)
+
+## Code Quality
+
+See the [PMD code quality report](code-quality-pmd.md) for team contributions, before-and-after static analysis results, screenshot evidence and outstanding warnings. See [Contributing](CONTRIBUTING.md#code-quality-and-static-analysis) for the review workflow.
+
 ## Team members
 
 | Student ID | Member | GitHub username | Role / report responsibility |
