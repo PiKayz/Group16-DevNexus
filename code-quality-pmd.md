@@ -166,3 +166,34 @@ PMD analysis of `CountryReports.java` shows a reduction from 58 to 18 reported v
 ### Result
 
 The before screenshot reports `SystemPrintln` warnings and code style issues including `LocalVariableCouldBeFinal` and `MethodArgumentCouldBeFinal`. The after screenshot shows final method parameters and use of an output stream (`out.println()`). Documentation, error-prone and performance violations are no longer reported. Ten best-practice and eight code style violations remain. These results support improved readability and maintainability. The exact full refactoring, scan configuration consistency and functional test results have not been independently verified.
+
+## Hein Phyo — Error-Prone Violation Management
+
+PMD error-prone analysis shows a reduction in active warnings from 36 to 8 (77.78%), with 28 warnings suppressed by annotation. Both scans covered 16 files using one rule set.
+
+### Screenshot evidence
+
+**Before**
+
+![PMD before — Hein Phyo](assets/pmd/hein-phyo-before.webp)
+
+**After**
+
+![PMD after — Hein Phyo](assets/pmd/hein-phyo-after.webp)
+
+### Before and after
+
+| PMD rule | Before | After (active) |
+| --- | ---: | ---: |
+| AssignmentInOperand | 2 | 2 |
+| AvoidAccessibilityAlteration | 2 | 0 |
+| AvoidDuplicateLiterals | 18 | 5 |
+| AvoidLiteralsInIfCondition | 1 | 0 |
+| CloseResource | 12 | 0 |
+| NullAssignment | 1 | 1 |
+| **Total active violations** | **36** | **8** |
+| Suppressed violations | 0 | 28 |
+
+### Result
+
+The after screenshot reports 28 violations suppressed by annotation and eight remaining active warnings. Suppression reduces visible warnings but does not itself resolve underlying defects. Suppressions should be justified and reviewed, particularly for resource management and accessibility alteration. The exact annotations, their justification, and functional test results have not been independently verified.
