@@ -137,3 +137,32 @@ if (number == TOP_N_CITIES_IN_WORLD_REPORT)
 ### Result
 
 Replacing the hard-coded literal with a descriptive constant improves readability and maintainability and eliminates the targeted warning. The screenshots also show one additional code style warning and one additional documentation warning. The after screenshot does not show the overall violation count, and functional test results have not been independently verified.
+
+## Htet Aung Shine — Country Reports Code Quality Improvements
+
+PMD analysis of `CountryReports.java` shows a reduction from 58 to 18 reported violations, representing 40 fewer violations (68.97%). Both screenshots show one scanned file using eight rule sets.
+
+### Screenshot evidence
+
+**Before**
+
+![PMD before — Htet Aung Shine](assets/pmd/htet-aung-shine-before.webp)
+
+**After**
+
+![PMD after — Htet Aung Shine](assets/pmd/htet-aung-shine-after.webp)
+
+### Before and after
+
+| PMD category | Before | After | Reduction |
+| --- | ---: | ---: | ---: |
+| Best practices | 20 | 10 | 10 |
+| Code style | 30 | 8 | 22 |
+| Documentation | 3 | 0 | 3 |
+| Error-prone | 1 | 0 | 1 |
+| Performance | 4 | 0 | 4 |
+| **Total** | **58** | **18** | **40** |
+
+### Result
+
+The before screenshot reports `SystemPrintln` warnings and code style issues including `LocalVariableCouldBeFinal` and `MethodArgumentCouldBeFinal`. The after screenshot shows final method parameters and use of an output stream (`out.println()`). Documentation, error-prone and performance violations are no longer reported. Ten best-practice and eight code style violations remain. These results support improved readability and maintainability. The exact full refactoring, scan configuration consistency and functional test results have not been independently verified.
