@@ -95,3 +95,45 @@ The before-and-after screenshots show a reduction in reported PMD design violati
 The nested conditional warning in `PopulationTotals.printTotal()`, three complexity warnings in report tests, and fourteen generic exception declaration warnings are no longer reported in the after screenshot. Seven `TooManyMethods` warnings remain in `CityReports`, `Main`, `CityReportsTest`, `CountryReportsTest`, `MainTest`, `PopulationBreakdownsTest`, and `PopulationTotalsTest`.
 
 The screenshots demonstrate a reduction in reported design violations. The exact refactoring, consistency of scan settings, and functional test results have not been independently verified.
+
+## Htet Aung Lin — Error-Prone Improvements
+
+PMD identified a medium-priority `AvoidLiteralsInIfCondition` warning in `CityReportsTest.java`, in `verifyTopCityBindings()` at line 166, column 23 before the change.
+
+### Screenshot evidence
+
+**Before**
+
+![PMD before — Htet Aung Lin](assets/pmd/htet-aung-lin-before.webp)
+
+**After**
+
+![PMD after — Htet Aung Lin](assets/pmd/htet-aung-lin-after.webp)
+
+### Before and after
+
+| PMD metric | Before | After |
+| --- | ---: | ---: |
+| AvoidLiteralsInIfCondition | 1 | 0 |
+| Error-prone violations | 36 | 35 |
+| Code style violations | 282 | 283 |
+| Documentation violations | 107 | 108 |
+| Suppressed violations | 7 | 7 |
+
+### Code improvement
+
+Before:
+
+```java
+if (number == 12)
+```
+
+After:
+
+```java
+if (number == TOP_N_CITIES_IN_WORLD_REPORT)
+```
+
+### Result
+
+Replacing the hard-coded literal with a descriptive constant improves readability and maintainability and eliminates the targeted warning. The screenshots also show one additional code style warning and one additional documentation warning. The after screenshot does not show the overall violation count, and functional test results have not been independently verified.
