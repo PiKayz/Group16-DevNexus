@@ -22,7 +22,7 @@ import static org.mockito.Mockito.*;
  * Verifies reports 23-25 with mocked database results.
  * The shared fixture also tests inconsistent source data.
  */
-@SuppressWarnings("PMD.TooManyMethods")
+@SuppressWarnings({"PMD.TooManyMethods", "PMD.CheckResultSet", "PMD.CloseResource", "PMD.AvoidAccessibilityAlteration", "PMD.AvoidDuplicateLiterals", "PMD.AvoidLiteralsInIfCondition"})
 class PopulationBreakdownsTest
 {
     /** Mock database connection for each test. */

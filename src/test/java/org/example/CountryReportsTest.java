@@ -21,7 +21,7 @@ import static org.mockito.Mockito.*;
  * Verifies country report filters, limits, SQL bindings, and output.
  * The shared fixture covers the related report methods together.
  */
-@SuppressWarnings("PMD.TooManyMethods")
+@SuppressWarnings({"PMD.TooManyMethods", "PMD.CheckResultSet", "PMD.CloseResource", "PMD.AvoidAccessibilityAlteration", "PMD.AvoidDuplicateLiterals", "PMD.AvoidLiteralsInIfCondition"})
 class CountryReportsTest
 {
     /** Mock database connection for each test. */

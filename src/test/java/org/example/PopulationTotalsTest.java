@@ -22,7 +22,7 @@ import static org.mockito.Mockito.*;
  * Verifies population totals for reports 26-31 and their output.
  * The shared fixture covers each supported population area.
  */
-@SuppressWarnings("PMD.TooManyMethods")
+@SuppressWarnings({"PMD.TooManyMethods", "PMD.CheckResultSet", "PMD.CloseResource", "PMD.AvoidAccessibilityAlteration", "PMD.AvoidDuplicateLiterals", "PMD.AvoidLiteralsInIfCondition"})
 class PopulationTotalsTest
 {
     /** Mock database connection for each test. */
