@@ -4,6 +4,16 @@
 
 PMD documentation analysis shows a reduction from 107 to 4 reported violations, representing 103 fewer violations (96.26%). Both screenshots show 16 scanned files using one rule set.
 
+### Screenshot evidence
+
+**Before**
+
+![PMD before — han-htal-sein](assets/pmd/han-htal-sein-before.webp)
+
+**After**
+
+![PMD after — han-htal-sein](assets/pmd/han-htal-sein-after.webp)
+
 ### Before and after
 
 | PMD documentation rule | Before | After | Reduction |
@@ -28,6 +38,16 @@ This contribution improves reported documentation compliance and supports readab
 
 PMD static analysis identified a medium-priority `NullAssignment` violation in the `disconnect()` method of `Main.java` (originally line 256, column 23). The rule flags explicit assignments of `null` outside variable declarations as a potential code smell.
 
+### Screenshot evidence
+
+**Before**
+
+![PMD before — khine-zaw-hein](assets/pmd/khine-zaw-hein-before.webp)
+
+**After**
+
+![PMD after — khine-zaw-hein](assets/pmd/khine-zaw-hein-after.webp)
+
 ### Before and after
 
 | PMD metric | Before | After |
@@ -49,6 +69,16 @@ The before-and-after PMD screenshots show that the `NullAssignment` warning was 
 ## Win Aung — Design Improvements
 
 The before-and-after screenshots show a reduction in reported PMD design violations from 25 to 7 (18 fewer violations, or 72%). The after scan covered 16 files using one rule set.
+
+### Screenshot evidence
+
+**Before**
+
+![PMD before — win-aung](assets/pmd/win-aung-before.webp)
+
+**After**
+
+![PMD after — win-aung](assets/pmd/win-aung-after.webp)
 
 ### Before and after
 
