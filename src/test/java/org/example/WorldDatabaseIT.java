@@ -17,6 +17,7 @@ import java.sql.Statement;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Exercises all report groups against the imported World database. */
+@SuppressWarnings({"PMD.CheckResultSet", "PMD.CloseResource", "PMD.AvoidAccessibilityAlteration", "PMD.AvoidDuplicateLiterals", "PMD.AvoidLiteralsInIfCondition"})
 class WorldDatabaseIT
 {
     /** Connection shared across the live-database integration tests. */

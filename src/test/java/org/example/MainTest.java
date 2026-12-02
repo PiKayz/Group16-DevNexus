@@ -18,7 +18,7 @@ import static org.mockito.Mockito.*;
  * Verifies application startup, database checks, and shutdown.
  * Separate tests cover each connection and report delegation path.
  */
-@SuppressWarnings("PMD.TooManyMethods")
+@SuppressWarnings({"PMD.TooManyMethods", "PMD.CheckResultSet", "PMD.CloseResource", "PMD.AvoidAccessibilityAlteration", "PMD.AvoidDuplicateLiterals", "PMD.AvoidLiteralsInIfCondition"})
 class MainTest
 {
     @Test

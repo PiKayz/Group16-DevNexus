@@ -23,9 +23,11 @@ import static org.mockito.Mockito.*;
  * Verifies city report filters, limits, SQL bindings, and output.
  * The shared fixture covers the related report methods together.
  */
-@SuppressWarnings("PMD.TooManyMethods")
+@SuppressWarnings({"PMD.TooManyMethods", "PMD.CheckResultSet", "PMD.CloseResource", "PMD.AvoidAccessibilityAlteration", "PMD.AvoidDuplicateLiterals", "PMD.AvoidLiteralsInIfCondition"})
 class CityReportsTest
 {
+    /** Report number for the top-N cities worldwide. */
+    private static final int TOP_N_CITIES_IN_WORLD_REPORT = 12;
     /** Mock database connection for each test. */
     private Connection connection;
     /** Mock statement used for city queries. */
@@ -173,7 +175,7 @@ class CityReportsTest
 
     private void verifyTopCityBindings(int number) throws SQLException
     {
-        if (number == 12)
+        if (number == TOP_N_CITIES_IN_WORLD_REPORT)
         {
             verify(statement).setInt(1, 5);
         }
