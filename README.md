@@ -34,15 +34,15 @@ Group name: **Group16-DevNexus**
 
 | Student ID | Member | Code Review 1 (%) | Code Review 2 (%) |
 |---|---|---:|---:|
-| 40870407 | Htet Aung Shine | 16.67 | |
-| 40870386 | Htet Aung Lin | 16.67 | |
-| 40870385 | Khaine Zaw Hein | 16.67 | |
-| 40870405 | Hein Phyo | 16.67 | |
-| 40870397 | Win Aung | 16.66 | |
-| 40870404 | Han Htal Sein | 16.66 | |
-| **Total** | | **100.00** | |
+| 40870407 | Htet Aung Shine | 16.67 | 16.40 |
+| 40870386 | Htet Aung Lin | 16.67 | 16.40 |
+| 40870385 | Khaine Zaw Hein | 16.67 | 16.40 |
+| 40870405 | Hein Phyo | 16.67 | 16.40 |
+| 40870397 | Win Aung | 16.66 | 16.40 |
+| 40870404 | Han Htal Sein | 16.66 | 18.00 |
+| **Total** | | **100.00** | **100.00** |
 
-The equal split is 100 / 6 per member. The 0.01% display differences are rounding adjustments so the total is exactly 100%. Code Review 2 will be recorded at the second review.
+Code Review 1 uses an equal split of 100 / 6 per member, with 0.01% rounding adjustments to total exactly 100%. Code Review 2 records the team-approved contribution percentages, totaling 100.00%.
 
 ## Report integration status
 
