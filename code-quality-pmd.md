@@ -21,3 +21,23 @@ PMD static analysis identified a medium-priority `NullAssignment` violation in t
 ### Result
 
 The before-and-after PMD screenshots show that the `NullAssignment` warning was eliminated, reducing the total violation count by one without changing the other reported categories or the suppression count. This demonstrates a targeted improvement in static code quality. The screenshots do not establish the exact code change or confirm that functional tests passed.
+
+## Win Aung — Design Improvements
+
+The before-and-after screenshots show a reduction in reported PMD design violations from 25 to 7 (18 fewer violations, or 72%). The after scan covered 16 files using one rule set.
+
+### Before and after
+
+| PMD design rule | Before | After | Reduction |
+| --- | ---: | ---: | ---: |
+| AvoidDeeplyNestedIfStmts | 1 | 0 | 1 |
+| CyclomaticComplexity | 3 | 0 | 3 |
+| SignatureDeclareThrowsException | 14 | 0 | 14 |
+| TooManyMethods | 7 | 7 | 0 |
+| **Total** | **25** | **7** | **18** |
+
+### Result
+
+The nested conditional warning in `PopulationTotals.printTotal()`, three complexity warnings in report tests, and fourteen generic exception declaration warnings are no longer reported in the after screenshot. Seven `TooManyMethods` warnings remain in `CityReports`, `Main`, `CityReportsTest`, `CountryReportsTest`, `MainTest`, `PopulationBreakdownsTest`, and `PopulationTotalsTest`.
+
+The screenshots demonstrate a reduction in reported design violations. The exact refactoring, consistency of scan settings, and functional test results have not been independently verified.
