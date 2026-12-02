@@ -3,13 +3,19 @@
 
 Develop Status [![Develop Build](https://img.shields.io/github/actions/workflow/status/PiKayz/Group16-DevNexus/main.yml?branch=develop&label=build)](https://github.com/PiKayz/Group16-DevNexus/actions/workflows/main.yml)
 
-License [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](https://opensource.org/licenses/Apache-2.0)
+License [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](https://opensource.org/licenses/Apache-2.0) [![Code Quality](https://img.shields.io/badge/Code%20Quality-PMD-brightgreen?style=flat-square)](code-quality-pmd.md)
 
 Release [![Releases](https://img.shields.io/github/release/PiKayz/Group16-DevNexus/all.svg?style=flat-square)](https://github.com/PiKayz/Group16-DevNexus/releases)
 
 # Group16-DevNexus
 
 A Java population reporting application for the SET09803 DevOps coursework, using the MySQL World database, Maven, Docker Compose and GitHub Actions.
+
+**Project documentation:** [Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Code Quality (PMD)](code-quality-pmd.md)
+
+## Code Quality
+
+See the [PMD code quality report](code-quality-pmd.md) for team contributions, before-and-after static analysis results, screenshot evidence and outstanding warnings. See [Contributing](CONTRIBUTING.md#code-quality-and-static-analysis) for the review workflow.
 
 ## Team members
 
@@ -28,15 +34,15 @@ Group name: **Group16-DevNexus**
 
 | Student ID | Member | Code Review 1 (%) | Code Review 2 (%) |
 |---|---|---:|---:|
-| 40870407 | Htet Aung Shine | 16.67 | |
-| 40870386 | Htet Aung Lin | 16.67 | |
-| 40870385 | Khaine Zaw Hein | 16.67 | |
-| 40870405 | Hein Phyo | 16.67 | |
-| 40870397 | Win Aung | 16.66 | |
-| 40870404 | Han Htal Sein | 16.66 | |
-| **Total** | | **100.00** | |
+| 40870407 | Htet Aung Shine | 16.67 | 16.40 |
+| 40870386 | Htet Aung Lin | 16.67 | 16.40 |
+| 40870385 | Khaine Zaw Hein | 16.67 | 16.40 |
+| 40870405 | Hein Phyo | 16.67 | 16.40 |
+| 40870397 | Win Aung | 16.66 | 16.40 |
+| 40870404 | Han Htal Sein | 16.66 | 18.00 |
+| **Total** | | **100.00** | **100.00** |
 
-The equal split is 100 / 6 per member. The 0.01% display differences are rounding adjustments so the total is exactly 100%. Code Review 2 will be recorded at the second review.
+Code Review 1 uses an equal split of 100 / 6 per member, with 0.01% rounding adjustments to total exactly 100%. Code Review 2 records the team-approved contribution percentages, totaling 100.00%.
 
 ## Report integration status
 

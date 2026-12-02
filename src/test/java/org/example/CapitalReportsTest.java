@@ -19,19 +19,28 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.Mockito.*;
 
+/** Verifies capital city filters, limits, and rendered report rows. */
+@SuppressWarnings({"PMD.CheckResultSet", "PMD.CloseResource", "PMD.AvoidAccessibilityAlteration", "PMD.AvoidDuplicateLiterals", "PMD.AvoidLiteralsInIfCondition"})
 class CapitalReportsTest
 {
+    /** Mock database connection for each test. */
     private Connection connection;
+    /** Mock query statement for capital city results. */
     private PreparedStatement statement;
+    /** Mock result rows returned by the database. */
     private ResultSet rows;
+    /** Capital report instance under test. */
     private CapitalReports reports;
 
+    /** Console stream restored after each test. */
     private PrintStream originalOut;
+    /** Console stream used to capture report output. */
     private PrintStream testOut;
+    /** Buffer holding captured report output. */
     private ByteArrayOutputStream capturedOutput;
 
     @BeforeEach
-    void setUp() throws Exception
+    void setUp() throws SQLException
     {
         connection = mock(Connection.class);
         statement = mock(PreparedStatement.class);
@@ -59,7 +68,7 @@ class CapitalReportsTest
     @ParameterizedTest
     @ValueSource(ints = {17, 18, 19, 20, 21, 22})
     void capitalReportsShowResultsWithCorrectFilters(int number)
-            throws Exception
+            throws SQLException
     {
         when(rows.next()).thenReturn(true, false);
         when(rows.getString("Name")).thenReturn("Naypyidaw");
@@ -82,6 +91,15 @@ class CapitalReportsTest
         assertTrue(output().contains("Myanmar"));
         assertTrue(output().contains("925000"));
 
+        verifyReportFilter(number);
+
+        verify(rows).close();
+        verify(statement).close();
+        verify(connection, never()).close();
+    }
+
+    private void verifyReportFilter(int number) throws SQLException
+    {
         switch (number)
         {
             case 17 -> verify(connection).prepareStatement(
@@ -119,14 +137,10 @@ class CapitalReportsTest
             }
             default -> fail("Unexpected report number");
         }
-
-        verify(rows).close();
-        verify(statement).close();
-        verify(connection, never()).close();
     }
 
     @Test
-    void noCapitalMatchesShowsMessage() throws Exception
+    void noCapitalMatchesShowsMessage() throws SQLException
     {
         when(rows.next()).thenReturn(false);
 
@@ -136,7 +150,7 @@ class CapitalReportsTest
     }
 
     @Test
-    void invalidTopNDoesNotQueryDatabase() throws Exception
+    void invalidTopNDoesNotQueryDatabase() throws SQLException
     {
         reports.report20(0);
 
@@ -147,7 +161,7 @@ class CapitalReportsTest
     }
 
     @Test
-    void blankContinentDoesNotQueryDatabase() throws Exception
+    void blankContinentDoesNotQueryDatabase() throws SQLException
     {
         reports.report18("  ");
 
@@ -158,7 +172,7 @@ class CapitalReportsTest
     }
 
     @Test
-    void sqlFailureDisplaysErrorAndClosesStatement() throws Exception
+    void sqlFailureDisplaysErrorAndClosesStatement() throws SQLException
     {
         when(statement.executeQuery())
                 .thenThrow(new SQLException("Database unavailable"));

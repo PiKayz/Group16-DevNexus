@@ -14,6 +14,11 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+/**
+ * Verifies application startup, database checks, and shutdown.
+ * Separate tests cover each connection and report delegation path.
+ */
+@SuppressWarnings({"PMD.TooManyMethods", "PMD.CheckResultSet", "PMD.CloseResource", "PMD.AvoidAccessibilityAlteration", "PMD.AvoidDuplicateLiterals", "PMD.AvoidLiteralsInIfCondition"})
 class MainTest
 {
     @Test
@@ -61,7 +66,7 @@ class MainTest
     }
 
     @Test
-    void databaseCheckRejectsMissingResult() throws Exception
+    void databaseCheckRejectsMissingResult() throws SQLException, ReflectiveOperationException
     {
         Main app = new Main();
         Connection connection = mock(Connection.class);
@@ -81,7 +86,7 @@ class MainTest
     }
 
     @Test
-    void databaseCheckRejectsEmptyTables() throws Exception
+    void databaseCheckRejectsEmptyTables() throws SQLException, ReflectiveOperationException
     {
         Main app = new Main();
         Connection connection = mock(Connection.class);
@@ -105,7 +110,7 @@ class MainTest
     }
 
     @Test
-    void databaseCheckAcceptsPopulatedWorldTables() throws Exception
+    void databaseCheckAcceptsPopulatedWorldTables() throws SQLException, ReflectiveOperationException
     {
         Main app = new Main();
         Connection connection = mock(Connection.class);
@@ -126,7 +131,7 @@ class MainTest
     }
 
     @Test
-    void disconnectClosesOpenConnection() throws Exception
+    void disconnectClosesOpenConnection() throws SQLException, ReflectiveOperationException
     {
         Main app = new Main();
         Connection connection = mock(Connection.class);
@@ -141,7 +146,7 @@ class MainTest
     }
 
     @Test
-    void disconnectReportsCloseFailure() throws Exception
+    void disconnectReportsCloseFailure() throws SQLException, ReflectiveOperationException
     {
         Main app = new Main();
         Connection connection = mock(Connection.class);
@@ -241,7 +246,7 @@ class MainTest
     }
 
     private static void setConnection(Main app, Connection connection)
-            throws Exception
+            throws SQLException, ReflectiveOperationException
     {
         Field field = Main.class.getDeclaredField("con");
         field.setAccessible(true);

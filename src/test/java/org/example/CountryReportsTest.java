@@ -17,19 +17,31 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.Mockito.*;
 
+/**
+ * Verifies country report filters, limits, SQL bindings, and output.
+ * The shared fixture covers the related report methods together.
+ */
+@SuppressWarnings({"PMD.TooManyMethods", "PMD.CheckResultSet", "PMD.CloseResource", "PMD.AvoidAccessibilityAlteration", "PMD.AvoidDuplicateLiterals", "PMD.AvoidLiteralsInIfCondition"})
 class CountryReportsTest
 {
+    /** Mock database connection for each test. */
     private Connection connection;
+    /** Mock statement used for country queries. */
     private PreparedStatement statement;
+    /** Mock result rows returned by the database. */
     private ResultSet rows;
+    /** Country report instance under test. */
     private CountryReports reports;
 
+    /** Console stream restored after each test. */
     private PrintStream originalOut;
+    /** Console stream used to capture report output. */
     private PrintStream testOut;
+    /** Buffer holding captured report output. */
     private ByteArrayOutputStream capturedOutput;
 
     @BeforeEach
-    void setUp() throws Exception
+    void setUp() throws SQLException
     {
         connection = mock(Connection.class);
         statement = mock(PreparedStatement.class);
@@ -55,7 +67,7 @@ class CountryReportsTest
     }
 
     @Test
-    void report1ShowsCountryData() throws Exception
+    void report1ShowsCountryData() throws SQLException
     {
         oneCountry();
 
@@ -77,7 +89,7 @@ class CountryReportsTest
     }
 
     @Test
-    void report2FiltersByContinent() throws Exception
+    void report2FiltersByContinent() throws SQLException
     {
         oneCountry();
 
@@ -91,7 +103,7 @@ class CountryReportsTest
     }
 
     @Test
-    void report3FiltersByRegion() throws Exception
+    void report3FiltersByRegion() throws SQLException
     {
         oneCountry();
 
@@ -107,7 +119,7 @@ class CountryReportsTest
     }
 
     @Test
-    void report4LimitsWorldResults() throws Exception
+    void report4LimitsWorldResults() throws SQLException
     {
         oneCountry();
 
@@ -120,7 +132,7 @@ class CountryReportsTest
 
     @Test
     void report5FiltersContinentAndLimitsResults()
-            throws Exception
+            throws SQLException
     {
         oneCountry();
 
@@ -138,7 +150,7 @@ class CountryReportsTest
 
     @Test
     void report6FiltersRegionAndLimitsResults()
-            throws Exception
+            throws SQLException
     {
         oneCountry();
 
@@ -155,7 +167,7 @@ class CountryReportsTest
     }
 
     @Test
-    void emptyResultShowsNoMatchingRecords() throws Exception
+    void emptyResultShowsNoMatchingRecords() throws SQLException
     {
         when(rows.next()).thenReturn(false);
 
@@ -167,7 +179,7 @@ class CountryReportsTest
     }
 
     @Test
-    void invalidTopNDoesNotQueryDatabase() throws Exception
+    void invalidTopNDoesNotQueryDatabase() throws SQLException
     {
         reports.printTopNCountriesInWorld(connection, 0);
 
@@ -177,7 +189,7 @@ class CountryReportsTest
 
     @Test
     void blankContinentAndRegionShowInputMessages()
-            throws Exception
+            throws SQLException
     {
         reports.printAllCountriesInContinent(connection, " ");
         reports.printAllCountriesInRegion(connection, " ");
@@ -206,7 +218,7 @@ class CountryReportsTest
 
     @Test
     void nullContinentAndRegionShowInputMessages()
-            throws Exception
+            throws SQLException
     {
         reports.printAllCountriesInContinent(connection, null);
         reports.printAllCountriesInRegion(connection, null);
@@ -234,7 +246,7 @@ class CountryReportsTest
     }
 
     @Test
-    void reports5And6RejectNonPositiveN() throws Exception
+    void reports5And6RejectNonPositiveN() throws SQLException
     {
         reports.printTopNCountriesInContinent(
                 connection, "Asia", 0
@@ -254,7 +266,7 @@ class CountryReportsTest
     }
 
     @Test
-    void nullConnectionIsRejected() throws Exception
+    void nullConnectionIsRejected() throws SQLException
     {
         SQLException error = assertThrows(
                 SQLException.class,
@@ -269,7 +281,7 @@ class CountryReportsTest
 
     @Test
     void queryFailurePropagatesAndClosesStatement()
-            throws Exception
+            throws SQLException
     {
         SQLException failure = new SQLException("Query failed");
         when(statement.executeQuery()).thenThrow(failure);
@@ -284,7 +296,7 @@ class CountryReportsTest
         verify(connection, never()).close();
     }
 
-    private void oneCountry() throws Exception
+    private void oneCountry() throws SQLException
     {
         when(rows.next()).thenReturn(true, false);
         when(rows.getString("Code")).thenReturn("MMR");
