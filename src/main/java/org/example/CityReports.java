@@ -147,7 +147,7 @@ public class CityReports
 
                 if (!found)
                 {
-                    System.out.println("No cities found for this report.");
+                    System.out.println("No cities found for this report.")
                 }
             }
         }
