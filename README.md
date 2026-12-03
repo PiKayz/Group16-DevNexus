@@ -1,5 +1,5 @@
-[![workflow](https://github.com/PiKayz/Group16-DevNexus/actions/workflows/main.yml/badge.svg)](https://github.com/PiKayz/Group16-DevNexus/actions)
-[![Coverage (feature/unit-testing)](https://codecov.io/gh/PiKayz/Group16-DevNexus/branch/feature%2Funit-testing/graph/badge.svg)](https://app.codecov.io/github/PiKayz/Group16-DevNexus/tree/feature%2Funit-testing)
+Main Status [![Main Build](https://github.com/PiKayz/Group16-DevNexus/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/PiKayz/Group16-DevNexus/actions/workflows/main.yml?query=branch%3Amain)
+[![Coverage (main)](https://codecov.io/gh/PiKayz/Group16-DevNexus/branch/main/graph/badge.svg)](https://app.codecov.io/github/PiKayz/Group16-DevNexus/tree/main)
 
 Develop Status [![Develop Build](https://img.shields.io/github/actions/workflow/status/PiKayz/Group16-DevNexus/main.yml?branch=develop&label=build)](https://github.com/PiKayz/Group16-DevNexus/actions/workflows/main.yml)
 
@@ -46,18 +46,19 @@ Code Review 1 uses an equal split of 100 / 6 per member, with 0.01% rounding adj
 
 ## Report integration status
 
-As checked on 14 October 2026, PR #72 contains 22 implemented report paths on `integration/all-reports`. Review and merge into `develop` remain pending; this is implementation progress, not a claim that every assessment acceptance criterion is met.
+The integrated report implementation is merged into `main` and published in [release v1.0.0](https://github.com/PiKayz/Group16-DevNexus/releases/tag/v1.0.0). The [release CI workflow](https://github.com/PiKayz/Group16-DevNexus/actions/runs/46963408522) completed successfully on 2 December 2026 (UTC). Its integration test log confirms execution of Reports 1–32 against the MySQL World database.
 
-| Category | Implemented reports awaiting review | Remaining reports |
-|---|---|---|
-| Country | 1–3 | 4–6 |
-| City | 7–9, 12–14 | 10–11, 15–16 |
-| Capital city | 17–22 | None |
-| Population breakdown | 23–25 | None |
-| Population totals | 26–29 | 30–31 |
-| Language | None | 32 |
+| Category | Reports executed in integration CI | Count |
+|---|---|---:|
+| Country | 1–6 | 6 |
+| City | 7–16 | 10 |
+| Capital city | 17–22 | 6 |
+| Population breakdown | 23–25 | 3 |
+| Population totals | 26–31 | 6 |
+| Language | 32 | 1 |
+| **Total** | **1–32** | **32** |
 
-**Implemented: 22 of 32 (68.75%).** Requirements should be marked Done after the team's Definition of Done is satisfied, including review, passing CI and merge.
+**Implemented and executed: 32 of 32 reports (100%).** The release CI recorded 83 unit tests and 89 full-suite tests (including 6 integration tests), with zero failures, errors or skipped tests. This confirms execution and passing automated assertions, not independent acceptance of every individual coursework requirement.
 
 ## Sprint schedule
 
